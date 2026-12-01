@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بحث تانية ثالث | المراجعة البشرية</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Tahoma,Arial;background:#FFF9F0;color:#2B2B2B;font-size:18px;line-height:1.9;padding:18px 16px}
+  /* زخرفة حرف الشاشة */
+  .frame-top,.frame-bottom{position:fixed;left:0;right:0;height:16px;z-index:100;background:linear-gradient(90deg,#FF5D8F 0%,#FFD60A 20%,#4CC9F0 40%,#B5179E 60%,#FF9E00 80%,#FF5D8F 100%);background-size:200px 100%}
+  .frame-top{top:0;border-bottom:2px solid white}
+  .frame-bottom{bottom:0;border-top:2px solid white}
+  .frame-left,.frame-right{position:fixed;top:0;bottom:0;width:14px;z-index:100;background:repeating-linear-gradient(to bottom,#FFD6E0 0 14px,#BDE0FF 14px 28px,#FFF3A3 28px 42px,#D8BBFF 42px 56px,#FFC9A3 56px 70px)}
+  .frame-left{left:0;border-left:2px solid white}.frame-right{right:0;border-right:2px solid white}
+  .corner{position:fixed;width:34px;height:34px;z-index:101;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;background:white;box-shadow:0 0 0 3px #FF5D8F}
+  .c1{top:2px;left:2px}.c2{top:2px;right:2px;box-shadow:0 0 0 3px #4CC9F0}.c3{bottom:2px;left:2px;box-shadow:0 0 0 3px #FFD60A}.c4{bottom:2px;right:2px;box-shadow:0 0 0 3px #B5179E}
+  .deco-line{text-align:center;letter-spacing:6px;font-size:18px;margin:6px 0}
+  .insta-top{background:linear-gradient(90deg,#FFD6E0,#BDE0FF,#FFF3A3,#D8BBFF);padding:14px;border-radius:16px 16px 0 0;display:flex;justify-content:space-between;align-items:center;position:sticky;top:16px;z-index:10;border:2px solid white}
+  .insta-top b{font-size:21px;color:#333}.insta-top span{font-size:24px}
+  .profile{background:white;padding:20px;border-bottom:4px solid #FFD6E0;border-left:2px solid #FFE8EE;border-right:2px solid #FFE8EE}
+  .profile-row{display:flex;gap:16px;align-items:center}
+  .avatar{width:96px;height:96px;border-radius:50%;overflow:hidden;flex-shrink:0;border:3px solid white;box-shadow:0 0 0 4px #FF8FAB, 0 0 20px #FFB8C6}
+  .avatar img{width:100%;height:100%;object-fit:cover}
+  .stats{display:flex;gap:10px;text-align:center;flex:1}
+  .stats div{flex:1;border-radius:12px;padding:8px}
+  .stats div:nth-child(1){background:#FFD6E0}.stats div:nth-child(2){background:#BDE0FF}.stats div:nth-child(3){background:#FFF3A3}
+  .stats b{display:block;font-size:20px}.stats span{font-size:14px;color:#555}
+  .bio h2{margin:14px 0 6px;font-size:24px;line-height:1.5;color:#7B2CBF}
+  .bio p{font-size:17px;color:#444;line-height:1.9;margin:6px 0}
+  .school{color:#FF5D8F;font-weight:bold;font-size:18px;background:#FFD6E0;padding:4px 10px;border-radius:20px;display:inline-block}
+  .stories{background:white;padding:14px 10px;display:flex;gap:14px;overflow-x:auto;border-bottom:1px solid #FFE8EE}
+  .story{text-align:center;min-width:82px;cursor:pointer}
+  .story div{width:72px;height:72px;border-radius:50%;overflow:hidden;margin:auto;border:3px solid white}
+  .story:nth-child(1) div{box-shadow:0 0 0 4px #FF8FAB}
+  .story:nth-child(2) div{box-shadow:0 0 0 4px #4CC9F0}
+  .story:nth-child(3) div{box-shadow:0 0 0 4px #FFD60A}
+  .story:nth-child(4) div{box-shadow:0 0 0 4px #B5179E}
+  .story:nth-child(5) div{box-shadow:0 0 0 4px #FF9E00}
+  .story img{width:100%;height:100%;object-fit:cover}
+  .story p{font-size:14px;margin:8px 0 0;line-height:1.4;font-weight:bold}
+  .feed{max-width:620px;margin:auto;padding:0 0 20px}
+  .post{background:white;border-radius:18px;margin:18px 10px;overflow:hidden;border:3px solid #eee}
+  .post-head{padding:14px;display:flex;gap:12px;align-items:center}
+  .mini{width:54px;height:54px;border-radius:50%;overflow:hidden;flex-shrink:0;border:2px solid white;box-shadow:0 0 0 2px #ddd}
+  .mini img{width:100%;height:100%;object-fit:cover}
+  .post-head b{font-size:18px;display:block}.post-head span{font-size:14px;color:#888}
+  .post-img{padding:0 14px 12px}.img-box{border-radius:14px;padding:0;overflow:hidden}
+  .img-box img{width:100%;height:210px;object-fit:cover;display:block}
+  .img-box .txt{padding:18px;text-align:center}
+  .img-box h3{margin:0;font-size:24px;line-height:1.5}.img-box p{font-size:17px;line-height:1.9}
+  .actions{padding:0 14px;display:flex;gap:16px;font-size:22px;align-items:center}
+  .actions span{cursor:pointer}.likes{padding:10px 14px;font-size:16px;font-weight:bold}
+  .caption{padding:0 14px 16px;font-size:17.5px;line-height:2;color:#333}
+  .caption h4{font-size:20px;margin:14px 0 6px;padding:6px 12px;border-radius:10px;display:inline-block}
+  table{width:100%;border-collapse:collapse;font-size:16px;margin:10px 0;border-radius:10px;overflow:hidden}
+  th{padding:10px;color:white;font-size:16px}td{padding:9px;border-bottom:1px solid #eee}
+  td button{padding:8px 12px;border-radius:20px;border:0;background:#FFD6E0;font-family:Tahoma;font-size:15px;cursor:pointer;font-weight:bold}
+  .p1{border-color:#FF8FAB;background:#FFF0F3}.p1 .txt{background:#FFD6E0}.p1 h4{background:#FFD6E0;color:#C9184A}.p1 th{background:#FF5D8F}
+  .p2{border-color:#4CC9F0;background:#F0FAFF}.p2 .txt{background:#BDE0FF}.p2 h4{background:#BDE0FF;color:#0077B6}.p2 th{background:#4CC9F0}
+  .p3{border-color:#FFD60A;background:#FFFEF0}.p3 .txt{background:#FFF3A3}.p3 h4{background:#FFF3A3;color:#8A6D00}.p3 th{background:#FFB703}
+  .p4{border-color:#B5179E;background:#FDF0FF}.p4 .txt{background:#E0AAFF}.p4 h4{background:#E0AAFF;color:#7B2CBF}.p4 th{background:#B5179E}
+  .p5{border-color:#FF9E00;background:#FFF7ED}.p5 .txt{background:#FFC9A3}.p5 h4{background:#FFC9A3;color:#9A3B00}.p5 th{background:#FF9E00}
+  .btn{border:0;padding:14px;border-radius:14px;font-weight:bold;width:100%;font-family:Tahoma;cursor:pointer;margin-top:10px;font-size:17px;color:white}
+  .btn-purple{background:linear-gradient(90deg,#7B2CBF,#C77DFF)}.btn-pink{background:linear-gradient(90deg,#FF5D8F,#FF8FAB)}.btn-blue{background:linear-gradient(90deg,#0077B6,#4CC9F0)}
+  .quiz-q{border-radius:12px;padding:12px;margin:10px 0;background:#FFF9F0;border:2px solid #FFD6E0}
+  .quiz-q button{display:block;width:100%;margin:6px 0;padding:13px;border:2px solid #FFD6E0;border-radius:12px;background:white;cursor:pointer;font-family:Tahoma;text-align:right;font-size:17px}
+  .progress{height:16px;background:#FFE8EE;border-radius:20px;overflow:hidden;margin:10px 0}
+  .progress i{display:block;height:100%;background:linear-gradient(90deg,#FF5D8F,#FFD60A,#4CC9F0);width:0%;transition:.4s}
+  .poll-bar{height:16px;background:#FFE8EE;border-radius:20px;overflow:hidden;margin:4px 0 12px}
+  .poll-bar i{display:block;height:100%;width:0%;transition:.6s;background:linear-gradient(90deg,#7B2CBF,#FF5D8F)}
+  .chat{background:#FFF9F0;border:2px solid #BDE0FF;border-radius:12px;padding:12px;min-height:130px}
+  .msg{background:white;border-radius:12px;padding:10px 12px;margin:8px 0;font-size:17px;line-height:1.8;border:1px solid #eee}
+  .msg.ai{border-right:5px solid #FF5D8F}.msg.you{border-right:5px solid #4CC9F0;text-align:left}
+  .eng{margin:18px 10px;background:linear-gradient(135deg,#FFD6E0,#BDE0FF,#FFF3A3,#D8BBFF);border-radius:18px;padding:22px;text-align:center;border:3px solid white;box-shadow:0 5px 20px rgba(0,0,0,.1)}
+  .eng img{width:90px;height:90px;border-radius:50%;object-fit:cover;border:3px solid white}
+  .eng h2{margin:8px 0;font-size:26px;color:#7B2CBF}.eng p{font-size:17px;line-height:1.9}
+  .eng span{background:white;padding:6px 14px;border-radius:20px;font-size:14px;font-weight:bold;color:#FF5D8F}
+  .footer{text-align:center;color:#999;font-size:14px;padding:12px}
+  .example-box{border-radius:12px;padding:12px;margin:10px 0;font-size:16.5px;border:2px dashed #FFB703;background:#FFFEF0}
+  .poll-post{border-color:#FFD60A;background:#FFFEF0}
+</style>
+</head>
+<body>
+
+<!-- زخرفة حرف الشاشة -->
+<div class="frame-top"></div><div class="frame-bottom"></div>
+<div class="frame-left"></div><div class="frame-right"></div>
+<div class="corner c1">🌸</div><div class="corner c2">⭐</div><div class="corner c3">💙</div><div class="corner c4">🌼</div>
+
+<div class="insta-top"><span>⌂</span><b>بحث_تانية_ثالث</b><span>✉️</span></div>
+<div class="deco-line">✦ 🌸 ✦ 💙 ✦ 🌼 ✦ 💜 ✦ 🌸 ✦ 💙 ✦ 🌼 ✦</div>
+
+<div class="profile">
+  <div class="profile-row">
+    <div class="avatar"><img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=300&auto=format&fit=crop" alt="كتب مدرسية"></div>
+    <div class="stats"><div><b>5</b><span>منشورات</span></div><div><b>24</b><span>طالب شارك</span></div><div><b>83%</b><span>تحسن</span></div></div>
+  </div>
+  <div class="bio">
+    <h2>المراجعة البشرية وأخطاء الذكاء الاصطناعي</h2>
+    <p><span class="school">مدرسة المهندس صدقي سليمان الثانوية بنين | تانية ثالث</span></p>
+    <p>مشروع بحثي - مادة البرمجة والذكاء الاصطناعي | إشراف: أ / أميرة عبدالنبي<br>الفريق: عبدالرحمن عمر حسين - مصعب موسي زعرب - وسام طارق محمد - محمد عيد عبدالعليم - عمر مختار رمضان</p>
+    <p><b>سؤال البحث:</b> إلى أي مدى تقلل المراجعة البشرية (التحقق من المصادر والمعلومات) من الأخطاء "الهلوسة" في المعلومات التي يولدها أداة ذكاء اصطناعي توليدي عند استخدامها في كتابة بحث مدرسي؟ اخترنا هذا الموضوع لأننا لاحظنا أن كثير من الطلاب أصبحوا يعتمدون على الذكاء الاصطناعي بشكل كامل في أبحاثهم، دون التأكد من صحة المعلومات.</p>
+  </div>
+</div>
+
+<div class="stories">
+  <div class="story" onclick="document.getElementById('post1').scrollIntoView({behavior:'smooth'})"><div><img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=200&auto=format&fit=crop" alt="روبوت"></div><p>عبدالرحمن</p></div>
+  <div class="story" onclick="document.getElementById('post2').scrollIntoView({behavior:'smooth'})"><div><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=200&auto=format&fit=crop" alt="تحليل بيانات"></div><p>مصعب</p></div>
+  <div class="story" onclick="document.getElementById('post3').scrollIntoView({behavior:'smooth'})"><div><img src="https://images.unsplash.com/photo-1507925921958-8a62f3d1a50d?w=200&auto=format&fit=crop" alt="عدسة مكبرة"></div><p>وسام</p></div>
+  <div class="story" onclick="document.getElementById('post4').scrollIntoView({behavior:'smooth'})"><div><img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=200&auto=format&fit=crop" alt="معمل"></div><p>محمد</p></div>
+  <div class="story" onclick="document.getElementById('post5').scrollIntoView({behavior:'smooth'})"><div><img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=200&auto=format&fit=crop" alt="ميزان"></div><p>عمر</p></div>
+</div>
+
+<div class="feed">
+
+  <div class="post p1" id="post1">
+    <div class="post-head"><div class="mini"><img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=200&auto=format&fit=crop" alt="روبوت"></div><div><b>عبدالرحمن عمر حسين</b><span>الطالب الأول • كيف تولد الأدوات النصوص؟</span></div></div>
+    <div class="post-img"><div class="img-box">
+      <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&auto=format&fit=crop" alt="ذكاء اصطناعي">
+      <div class="txt"><h3>كيف يولد الذكاء الاصطناعي النصوص؟ ولماذا يخطئ؟</h3><p>لو عايز تفهم ليه الـ AI بيغلط، لازم تفهم الأول هو بيشتغل ازاي من جوه.</p></div>
+    </div></div>
+    <div class="actions"><span onclick="like(this)">❤️</span><span>💬</span><span>↗️</span></div>
+    <div class="likes"><span class="like-count">24</span> إعجاب</div>
+    <div class="caption">
+      <h4>1. الأداة لا تفهم مثل الإنسان</h4>
+      <p>أدوات الذكاء الاصطناعي التوليدي مثل ChatGPT و Gemini لا تفهم المعنى مثل الإنسان. هي لا تعرف ما هو الصح وما هو الخطأ، بل تتوقع الكلمة التالية بناء على الأنماط التي تعلمتها من بيانات ضخمة جدا من الإنترنت والكتب والمقالات. يعني هي بتكمل الجملة بالكلمة الأكثر احتمالا أن تأتي بعدها، وليس بالكلمة الصحيحة بالضرورة.</p>
+      <h4>2. لماذا تحدث الهلوسة؟</h4>
+      <p>عندما تسأل الأداة عن معلومة نادرة أو غير موجودة في بياناتها بشكل واضح، فهي لا تقول "لا أعرف". بل تحاول أن تؤلف إجابة تبدو مقنعة. وهذا ما يسميه العلماء "الهلوسة" (Hallucination). وهي أن تنتج الأداة معلومة خاطئة تماما ولكن بصياغة واثقة وجميلة تجعلك تصدقها.</p>
+      <div class="example-box"><b>مثال حقيقي من تجربتنا:</b><br>سألنا الأداة: "اذكر لي كتابا عن تاريخ الحاسوب صدر عام 2020" - فذكرت لنا اسم كتاب ومؤلف وتاريخ نشر. عندما بحثنا عن الكتاب في جوجل، لم نجد له أي وجود. الأداة ألفت الكتاب بالكامل، لأنها كانت تريد أن تجيب بأي شكل.</div>
+      <h4>3. لماذا تبدو الأخطاء مقنعة؟</h4>
+      <p>لأن الأداة تكتب بلغة سليمة ومرتبة، وتستخدم مصطلحات علمية، وتضع أرقاما وتواريخ بشكل يبدو دقيقا. فالطالب الذي لا يعرف المعلومة من قبل، سيصدقها بسهولة. وهنا تكمن خطورة الاعتماد الكامل على الذكاء الاصطناعي دون مراجعة.</p>
+      <p><b>الخلاصة:</b> المشكلة ليست أن الأداة "تكذب" عن قصد، بل أنها مصممة لتوليد نص مقنع، وليس للتأكد من الحقيقة. لذلك يجب أن نتعامل معها كمساعد، وليس كمصدر موثوق 100%.</p>
+    </div>
+  </div>
+
+  <div class="post p2" id="post2">
+    <div class="post-head"><div class="mini"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=200&auto=format&fit=crop" alt="تحليل"></div><div><b>مصعب موسي زعرب</b><span>الطالب الثاني • أنواع الأخطاء</span></div></div>
+    <div class="post-img"><div class="img-box">
+      <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&auto=format&fit=crop" alt="رسوم بيانية">
+      <div class="txt"><h3>4 أنواع للأخطاء - دوس على الصف عشان تشوف الصح</h3><p>جربنا الأداة على 4 مواضيع مدرسية مختلفة، وسجلنا الأخطاء بنفسنا.</p></div>
+    </div></div>
+    <div class="caption">
+      <h4>1. أخطاء في الأرقام</h4>
+      <p>هذا هو النوع الأكثر شيوعا. الأداة تخلط بين الأرقام المتشابهة، أو تقرب الرقم بشكل خاطئ. مثال: عندما سألناها عن طول نهر النيل، قالت 7,500 كم، والصحيح حوالي 6,650 كم. الفرق كبير جدا، ولو كتبت الرقم الغلط في البحث، ستفقد درجات.</p>
+      <h4>2. مصادر مختلقة بالكامل</h4>
+      <p>من أخطر أنواع الأخطاء، أن تخترع الأداة اسم كتاب أو بحث علمي غير موجود. في تجربتنا، ذكرت كتاب "تاريخ مصر الحديث" لعام 2020، وعندما بحثنا عنه لم نجده. المشكلة أن الطالب قد يكتب هذا المصدر في قائمة المصادر، فيكتشف المعلم أنه وهمي.</p>
+      <h4>3. معلومات خاطئة تبدو صحيحة</h4>
+      <p>مثل قولها إن قانون مور يتضاعف كل 10 سنوات، والصحيح كل سنتين تقريبا. المعلومة مكتوبة بشكل علمي، لكنها خاطئة. وهذا النوع صعب الاكتشاف لأن الطالب يحتاج أن يكون فاهما للموضوع لكي يلاحظ الخطأ.</p>
+      <h4>4. أخطاء في التواريخ والأسماء</h4>
+      <p>الأداة تخلط كثيرا بين التواريخ القريبة من بعضها. مثال: قالت إن جهاز ENIAC تم صنعه عام 1930، والصحيح عام 1945. فرق 15 سنة كاملة. ولو كان البحث في التاريخ، سيكون الخطأ واضحا للمعلم.</p>
+      <table>
+        <tr><th>ما قالته الأداة</th><th>دوس هنا</th></tr>
+        <tr><td>النيل طوله 7,500 كم</td><td><button onclick="alert('الصح: حوالي 6,650 كم - ده رقم غير صحيح')">اكشف الصح</button></td></tr>
+        <tr><td>كتاب "تاريخ مصر الحديث" 2020</td><td><button onclick="alert('الصح: الكتاب ده مش موجود أصلاً - مصدر مختلق')">اكشف الصح</button></td></tr>
+        <tr><td>قانون مور كل 10 سنوات</td><td><button onclick="alert('الصح: كل سنتين تقريباً - معلومة خاطئة')">اكشف الصح</button></td></tr>
+        <tr><td>ENIAC تم عام 1930</td><td><button onclick="alert('الصح: تم عام 1945 - تاريخ غير صحيح')">اكشف الصح</button></td></tr>
+      </table>
+      <p><b>استنتاجي:</b> الأخطاء ليست نادرة، بل تتكرر في كل موضوع تقريبا. وكلما كان الموضوع أدق، زادت نسبة الخطأ. لذلك لا يمكن أن نثق في أي رقم أو تاريخ أو مصدر دون مراجعة.</p>
+    </div>
+    <div class="actions"><span onclick="like(this)">❤️</span><span>💬</span><span>↗️</span></div>
+    <div class="likes"><span class="like-count">21</span> إعجاب</div>
+  </div>
+
+  <div class="post p3" id="post3">
+    <div class="post-head"><div class="mini"><img src="https://images.unsplash.com/photo-1507925921958-8a62f3d1a50d?w=200&auto=format&fit=crop" alt="عدسة"></div><div><b>وسام طارق محمد</b><span>الطالب الثالث • طرق المراجعة البشرية</span></div></div>
+    <div class="post-img"><div class="img-box">
+      <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&auto=format&fit=crop" alt="مراجعة وبحث">
+      <div class="txt"><h3>كيف نتحقق من المعلومات؟ 4 خطوات عملية</h3><p>وضعنا قائمة تحقق بسيطة يمكن لأي طالب استخدامها قبل تسليم البحث.</p></div>
+    </div></div>
+    <div class="caption">
+      <h4>1. المقارنة بمصدرين موثوقين</h4>
+      <p>لا تكتف بمصدر واحد. قارن المعلومة التي أعطتها لك الأداة بكتاب المدرسة أولا، ثم بموقع موثوق ثانيا مثل موقع الوزارة أو موقع موسوعة موثوقة. إذا وجدت المعلومة في المصدرين بنفس الشكل، فهي غالبا صحيحة. أما إذا اختلفت، فابحث أكثر.</p>
+      <h4>2. فحص وجود المصدر</h4>
+      <p>عندما تذكر الأداة اسم كتاب أو بحث، انسخ الاسم وابحث عنه في جوجل. إذا لم تجد له أي نتيجة، فهو مصدر مختلق. وإذا وجدته، تأكد من اسم المؤلف وسنة النشر. هذه الخطوة وحدها تكشف أكثر من نصف المصادر الوهمية.</p>
+      <h4>3. تقييم موثوقية المصدر</h4>
+      <p>ليس كل موقع على الإنترنت موثوقا. اسأل نفسك: هل الموقع رسمي؟ هل كاتبه متخصص؟ هل تاريخ المقال حديث؟ هل الموقع ينقل عن مصادر أخرى؟ لا تأخذ معلومة من منتدى مجهول أو تعليق على فيسبوك.</p>
+      <h4>4. مراجعة الأرقام والتواريخ بدقة</h4>
+      <p>الأرقام والتواريخ هي أكثر شيء تخطئ فيه الأداة. لذلك راجع كل رقم على حدة. اكتب الرقم في جوجل وقارنه. وراجع التواريخ في كتاب المدرسة. لا تنقل أي رقم دون التأكد منه، حتى لو كان يبدو منطقيا.</p>
+      <div class="example-box"><b>جرب قائمة التحقق بنفسك:</b><br>علم على كل خطوة عملتها، وشوف شريط التقدم بيتحرك:</div>
+      <b>تقدمك في المراجعة: <span id="progText">0%</span></b>
+      <div class="progress"><i id="progBar"></i></div>
+      <label><input type="checkbox" onchange="updateProg()" style="width:22px;height:22px"> قارنت المعلومة بمصدرين موثوقين؟</label><br>
+      <label><input type="checkbox" onchange="updateProg()" style="width:22px;height:22px"> بحثت عن المصدر في جوجل ولقيته موجود؟</label><br>
+      <label><input type="checkbox" onchange="updateProg()" style="width:22px;height:22px"> راجعت الأرقام والتواريخ؟</label><br>
+      <label><input type="checkbox" onchange="updateProg()" style="width:22px;height:22px"> قيمت موثوقية المصدر؟</label><br>
+      <div id="progMsg" style="font-weight:bold;color:#7B2CBF;margin-top:8px"></div>
+      <p><b>نصيحتي:</b> المراجعة قد تأخذ وقتا، لكنها توفر عليك أن تسلم بحثا خاطئا. الأفضل أن تراجع فقرة فقرة، ولا تنتظر حتى تنتهي من البحث كله لكي تراجع.</p>
+    </div>
+  </div>
+
+  <div class="post p4" id="post4">
+    <div class="post-head"><div class="mini"><img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=200&auto=format&fit=crop" alt="معمل"></div><div><b>محمد عيد عبدالعليم</b><span>الطالب الرابع • التجربة العملية</span></div></div>
+    <div class="post-img"><div class="img-box">
+      <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=800&auto=format&fit=crop" alt="تجربة معملية">
+      <div class="txt"><h3>التجربة: قبل المراجعة وبعدها</h3><p>عملنا تجربة عملية حقيقية عشان نثبت بالأرقام إن المراجعة بتفرق.</p></div>
+    </div></div>
+    <div class="caption">
+      <h4>خطوات التجربة</h4>
+      <p><b>الخطوة 1:</b> طلبنا من أداة ذكاء اصطناعي كتابة فقرة 200 كلمة عن "تطور الحواسيب" من أول جهاز حتى الآن.<br><b>الخطوة 2:</b> قرأنا الفقرة وعدنا الأخطاء الموجودة فيها دون مراجعة أي مصدر.<br><b>الخطوة 3:</b> طبقنا قائمة التحقق التي وضعها وسام: قارنا كل معلومة بكتاب المدرسة وبحثنا عن المصادر في جوجل.<br><b>الخطوة 4:</b> عدنا الأخطاء مرة أخرى بعد المراجعة، وحسبنا نسبة التحسن.</p>
+      <h4>النتيجة بالأرقام</h4>
+      <p>قبل المراجعة وجدنا 6 أخطاء في 200 كلمة، أي أن حوالي 30% من المعلومات كانت خاطئة. وبعد المراجعة، بقي خطأ واحد فقط، أي حوالي 5%. وهذا يعني أن المراجعة حسنت الدقة بنسبة 83% تقريبا.</p>
+      <button class="btn btn-blue" onclick="document.getElementById('expResult').style.display='block';this.style.display='none'">اعرض نتيجة التجربة</button>
+      <div id="expResult" style="display:none;background:#E0AAFF;padding:14px;border-radius:10px;margin-top:8px;font-size:17px">
+        <b>قبل المراجعة:</b> 6 أخطاء (30%)<br>
+        <b>بعد المراجعة:</b> 1 خطأ فقط (5%)<br>
+        <b>التحسن:</b> 83%<br>
+        مثال: قال أول ترانزستور 1950، والصح 1947.
+      </div>
+      <h4>مثال تفصيلي من التجربة</h4>
+      <p>من الأخطاء التي اكتشفناها: الأداة قالت إن أول ترانزستور تم اختراعه عام 1950، وبعد المراجعة في كتاب المدرسة تبين أنه عام 1947. كما قالت إن أول حاسوب كان عام 1930، والصحيح 1945. لولا المراجعة، كنا سنسلم بحثا مليئا بالأخطاء ونفقد درجات كثيرة.</p>
+      <h4>ملحوظة مهمة</h4>
+      <p>قمنا بالتجربة مرة واحدة فقط على موضوع واحد. لذلك قد تختلف النتائج قليلا إذا كررنا التجربة على موضوع آخر أو مع أداة أخرى. لكن النتيجة العامة واضحة: المراجعة تقلل الأخطاء بشكل كبير جدا.</p>
+    </div>
+  </div>
+
+  <div class="post" style="border-color:#4CC9F0;background:#F0FAFF">
+    <div class="post-head"><div class="mini"><img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=200&auto=format&fit=crop" alt="روبوت"></div><div><b>جرب بنفسك: محادثة مع الـ AI</b><span>دوس على زرار واسأله، شوف هيكدب ولا لأ</span></div></div>
+    <div style="padding:0 14px 14px">
+      <div class="chat" id="chatBox"><div class="msg ai">أهلاً! اسألني أي سؤال عن نهر النيل...</div></div>
+      <button class="btn btn-pink" onclick="askAI()">اسأله: "طول نهر النيل كام؟"</button>
+      <button class="btn btn-purple" onclick="document.getElementById('chatBox').innerHTML='<div class=\'msg ai\'>أهلاً! اسألني أي سؤال...</div>'">امسح المحادثة</button>
+    </div>
+  </div>
+
+  <div class="post p5" id="post5">
+    <div class="post-head"><div class="mini"><img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=200&auto=format&fit=crop" alt="ميزان"></div><div><b>عمر مختار رمضان</b><span>الطالب الخامس • التقييم والخلاصة</span></div></div>
+    <div class="post-img"><div class="img-box">
+      <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=800&auto=format&fit=crop" alt="تقييم ووثائق">
+      <div class="txt"><h3>هل المراجعة البشرية كافية؟ تقييم نهائي</h3><p>بعد كل اللي عملناه، هل نقدر نقول إن المراجعة بتحل المشكلة كلها؟</p></div>
+    </div></div>
+    <div class="caption">
+      <h4>1. المراجعة مفيدة جدا، لكن لها حدود</h4>
+      <p>تجربتنا أثبتت أن المراجعة تقلل الأخطاء من 6 أخطاء إلى خطأ واحد فقط. وهذا تحسن كبير. لكن هذا لا يعني أن المراجعة تمنع كل الأخطاء. فهناك أخطاء مقنعة جدا يصعب اكتشافها، مثل المصادر المختلقة التي تبدو حقيقية، أو المعلومات التي تحتاج إلى متخصص لكي يكتشف خطأها.</p>
+      <h4>2. لماذا لا تكفي المراجعة وحدها؟</h4>
+      <p><b>أولا:</b> المراجعة تحتاج وقتا وجهدا كبيرا، وكثير من الطلاب لا يملكون الوقت الكافي لمراجعة كل معلومة.<br><b>ثانيا:</b> المراجعة تحتاج أن يكون الطالب فاهما للموضوع أصلا. فإذا كان الطالب لا يعرف الموضوع، فلن يستطيع أن يعرف أن المعلومة خاطئة.<br><b>ثالثا:</b> بعض الأخطاء تكون في تفاصيل دقيقة جدا، مثل اسم مؤلف أو رقم صفحة، وهي أخطاء يصعب ملاحظتها حتى مع المراجعة.</p>
+      <h4>3. إجابة سؤال البحث</h4>
+      <p>إجابة سؤالنا: نعم، المراجعة البشرية تقلل أخطاء الهلوسة بنسبة كبيرة جدا، حوالي 80% في تجربتنا، لكنها لا تمنعها تماما. لذلك يجب أن نستخدم الذكاء الاصطناعي كمساعد للشرح والتلخيص وفهم الموضوع، وليس كمصدر نهائي ننقل منه دون تفكير. والأفضل أن نكتب البحث بأسلوبنا بعد أن نفهم الموضوع، ونستخدم الأداة فقط للمساعدة.</p>
+      <h4>4. نصيحتنا لكل الطلاب</h4>
+      <p>لا تنقل من الذكاء الاصطناعي مباشرة. اقرأ، افهم، راجع، ثم اكتب بأسلوبك. واسأل معلمك إذا شككت في أي معلومة. الذكاء الاصطناعي أداة قوية، لكن عقلك هو الأداة الأقوى.</p>
+      <h3 style="font-size:20px">اختبر نفسك - 3 أسئلة</h3>
+      <p>نتيجتك: <b><span id="score">0</span> / 3</b></p>
+      <div class="quiz-q"><b>1. الـ AI قال: "النيل 7,500 كم" - تعمل ايه؟</b>
+        <button onclick="answer(this,false)">أنقلها على طول</button>
+        <button onclick="answer(this,true)">أراجعها في كتاب المدرسة وجوجل</button>
+      </div>
+      <div class="quiz-q"><b>2. الـ AI قال اسم كتاب مش لاقيه في جوجل - ده معناه؟</b>
+        <button onclick="answer(this,true)">مصدر مختلق، ماخدوش</button>
+        <button onclick="answer(this,false)">عادي، أكتبه زي ما هو</button>
+      </div>
+      <div class="quiz-q"><b>3. هل المراجعة بتمنع كل الأخطاء؟</b>
+        <button onclick="answer(this,false)">أيوه 100%</button>
+        <button onclick="answer(this,true)">لا، بتقللها كتير بس مش 100%</button>
+      </div>
+      <div id="quizResult" style="font-weight:bold;color:#7B2CBF;font-size:18px"></div>
+    </div>
+  </div>
+
+  <div class="post poll-post">
+    <div class="post-head"><div class="mini"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=200&auto=format&fit=crop" alt="استطلاع"></div><div><b>استطلاع فصل تانية ثالث</b><span>اختار إجابتك وشوف النتيجة فورا</span></div></div>
+    <div style="padding:0 14px 14px">
+      <p style="font-size:17px">هل بتراجع معلومات الـ AI قبل ما تسلم بحثك؟</p>
+      <button class="btn btn-purple" onclick="showPoll(65,'براجع دايماً')">براجع دايماً</button>
+      <button class="btn" style="background:#BDE0FF;color:#333;font-size:17px" onclick="showPoll(25,'ساعات براجع')">ساعات براجع</button>
+      <button class="btn" style="background:#FFD6E0;color:#333;font-size:17px" onclick="showPoll(10,'بنقل على طول')">بنقل على طول</button>
+      <div id="pollResult" style="display:none;margin-top:10px">
+        <b id="pollText" style="font-size:17px"></b>
+        <div class="poll-bar"><i id="pollBar"></i></div>
+        <p style="font-size:15px;color:#777">ده مثال من استطلاعنا في الفصل - شارك فيه 24 طالب. لاحظنا أن أغلب الطلاب الذين يراجعون يحصلون على درجات أعلى في الأبحاث.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="post" style="border-color:#BDE0FF"><div class="caption"><b>المصادر:</b><br>1. كتاب البرمجة والذكاء الاصطناعي - الدرس 1-3<br>2. كتاب المدرسة - درس كيف يعمل الذكاء الاصطناعي<br>3. تجربتنا على ChatGPT - 12 نوفمبر 2026<br>4. موقع وزارة التربية والتعليم</div></div>
+
+  <div class="eng">
+    <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=300&auto=format&fit=crop" alt="مبرمج">
+    <h2>صنع من المهندس عبدالرحمن</h2>
+    <p>عبدالرحمن عمر حسين<br>مدرسة المهندس صدقي سليمان الثانوية بنين<br>تانية ثالث | إشراف أ / أميرة عبدالنبي | المشروع الرابع - PBL 2026 / 2027</p>
+    <span>تصميم وبرمجة</span>
+  </div>
+  <div class="deco-line">✦ 🌸 ✦ 💙 ✦ 🌼 ✦ 💜 ✦ 🌸 ✦ 💙 ✦ 🌼 ✦</div>
+  <div class="footer">عمل الطلاب - تانية ثالث - 2026 / 2027</div>
+</div>
+
+<script>
+  let score = 0, answered = 0;
+  function like(el){
+    let countEl = el.closest('.post').querySelector('.like-count');
+    let n = parseInt(countEl.innerText) + 1;
+    countEl.innerText = n;
+    el.innerText = '❤️'; el.style.transform='scale(1.4)';
+    setTimeout(()=>el.style.transform='scale(1)',200);
+  }
+  function updateProg(){
+    let checks = document.querySelectorAll('#post3 input[type=checkbox]');
+    let done = 0; checks.forEach(c=>{if(c.checked) done++});
+    let pct = Math.round(done/4*100);
+    document.getElementById('progBar').style.width = pct+'%';
+    document.getElementById('progText').innerText = pct+'%';
+    document.getElementById('progMsg').innerText = pct==100 ? 'برافو! كده انت راجعت صح 100% ✅' : pct>=50 ? 'كمل، قربت تخلص!' : 'ابدأ راجع، لسه بدري';
+  }
+  function answer(btn, correct){
+    if(btn.disabled) return;
+    btn.disabled = true;
+    if(correct){ score++; btn.style.background='#B5F0D6'; btn.innerText='صح! '+btn.innerText; }
+    else { btn.style.background='#FFD6E0'; btn.innerText='غلط - '+btn.innerText; }
+    answered++;
+    document.getElementById('score').innerText = score;
+    if(answered==3){
+      let msg = score==3 ? 'ممتاز! انت فاهم الموضوع 3/3' : score==2 ? 'كويس جداً 2/3، قربت تبقى ممتاز' : 'محتاج تراجع تاني، هتبقى أحسن';
+      document.getElementById('quizResult').innerText = msg;
+    }
+  }
+  function showPoll(pct, label){
+    document.getElementById('pollResult').style.display='block';
+    document.getElementById('pollText').innerText = 'اخترت: '+label+' - '+pct+'% من الطلاب اختاروا نفس الإجابة';
+    setTimeout(()=>{ document.getElementById('pollBar').style.width = pct+'%'; },100);
+  }
+  function askAI(){
+    let chat = document.getElementById('chatBox');
+    chat.innerHTML += '<div class="msg you">طول نهر النيل كام؟</div>';
+    setTimeout(()=>{
+      chat.innerHTML += '<div class="msg ai">نهر النيل طوله 7,500 كم، وده من أطول أنهار العالم!</div>';
+      setTimeout(()=>{
+        chat.innerHTML += '<div class="msg ai" style="background:#FFE3E3">تنبيه من البحث: الإجابة دي غلط! الصح حوالي 6,650 كم. شفت ازاي الـ AI بيكدب بثقة؟ لازم تراجع وراه!</div>';
+      },800);
+    },600);
+  }
+</script>
+</body>
+</html>
